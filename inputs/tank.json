@@ -1,0 +1,131 @@
+{
+  "threshold": 6,
+  "requests": {
+    "one": 5,
+    "two": 3
+  },
+  "reserve": 4,
+  "measurements": [
+    {
+      "id": "E",
+      "source": "electronic",
+      "range": [
+        7,
+        8
+      ],
+      "valid": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "copy",
+      "chain": "E",
+      "range": [
+        7,
+        8
+      ],
+      "valid": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "F0",
+      "source": "float",
+      "range": [
+        4,
+        5
+      ],
+      "valid": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "F1",
+      "source": "float",
+      "range": [
+        7,
+        8
+      ],
+      "valid": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "E1",
+      "source": "electronic",
+      "range": [
+        7,
+        9
+      ],
+      "valid": [
+        5,
+        10
+      ]
+    }
+  ],
+  "events": [
+    [
+      "ask",
+      "one",
+      2
+    ],
+    [
+      "reserve",
+      "r1",
+      "one",
+      4
+    ],
+    [
+      "act",
+      "r1"
+    ],
+    [
+      "ask",
+      "two",
+      3
+    ],
+    [
+      "flow",
+      "r1",
+      2,
+      "flow-1"
+    ],
+    [
+      "flow",
+      "r1",
+      2,
+      "flow-1"
+    ],
+    [
+      "read",
+      "F1",
+      6
+    ],
+    [
+      "read",
+      "E1",
+      6
+    ],
+    [
+      "recheck",
+      "one"
+    ],
+    [
+      "release",
+      "r1"
+    ]
+  ],
+  "controls": {
+    "nextIncrement": [
+      "flow",
+      "r1",
+      2,
+      "flow-2"
+    ],
+    "expiredAt": 5
+  }
+}
