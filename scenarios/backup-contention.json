@@ -1,0 +1,51 @@
+{
+  "threshold": 6,
+  "requests": {
+    "a": 6,
+    "b": 4
+  },
+  "reserve": 5,
+  "measurements": [
+    {
+      "id": "E",
+      "source": "electronic",
+      "range": [7, 8],
+      "valid": [0, 3]
+    },
+    {
+      "id": "F",
+      "source": "float",
+      "range": [7, 8],
+      "valid": [0, 3]
+    },
+    {
+      "id": "E2",
+      "source": "electronic",
+      "range": [7, 9],
+      "valid": [6, 10]
+    },
+    {
+      "id": "F2",
+      "source": "float",
+      "range": [7, 8],
+      "valid": [6, 10]
+    }
+  ],
+  "events": [
+    ["ask", "a", 4],
+    ["reserve", "ra", "a", 5],
+    ["act", "ra"],
+    ["ask", "b", 5],
+    ["flow", "ra", 3, "fa-1"],
+    ["flow", "ra", 3, "fa-1"],
+    ["read", "E2", 6],
+    ["read", "F2", 6],
+    ["recheck", "a"],
+    ["release", "ra"]
+  ],
+  "controls": {
+    "nextIncrement": ["flow", "ra", 2, "fa-2"],
+    "expiredAt": 6
+  },
+  "_comment": "示例档案：t=4/5 时旧远端电子+浮子时段均已结束（读数断档），台架 a 只能拿到 5 单位独立备用；台架 b 到达时额度被在途 ra 全额冻结，保证为 0；t=6 新的双独立测点 E2/F2 新鲜读数均为阈值 6，核对 ra 实流 5 后只给台架 a 补差额 1，并可撤销备用计划。"
+}

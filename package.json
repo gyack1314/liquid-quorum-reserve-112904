@@ -7,6 +7,12 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "inspect": "node inspect-inputs.mjs",
+    "start": "node src/cli.mjs run",
+    "sim": "node src/cli.mjs run inputs/tank.json",
+    "run": "node src/cli.mjs run",
+    "demo": "node src/cli.mjs run scenarios/backup-contention.json",
+    "serve": "node src/cli.mjs serve"
   }
 }
